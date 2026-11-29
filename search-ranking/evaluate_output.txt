@@ -1,0 +1,37 @@
+store: 6000 products, 3000 queries (2400 train, 600 test)
+
+== retrieval: top 100 by BM25, share of exact matches found ==
+queries using shoppers' words (193 of 600 test):
+  as typed 0.823   with synonyms 0.963
+all test queries, with synonyms: 0.975
+
+== the logs (today's ranker: BM25 + best-seller boost) ==
+click rate by position: 0.509 0.292 0.150 0.123 0.103 0.082 0.073 0.052 0.051 0.046
+#1 gets 1.7x the clicks of #2
+swap experiment: 12116 of 247259 searches (4.9%)
+propensity, estimated: 1.00 0.51 0.31 0.25 0.19 0.16 0.14 0.11 0.10 0.10
+propensity, true:      1.00 0.50 0.33 0.25 0.20 0.17 0.14 0.12 0.11 0.10
+today's #1 is the wrong kind of product: 10.7% of test queries
+e.g. 'backpack blue' -> 'pulse kids bottle blue for backpack' (676 sold, more than 99% of products)
+
+== ranking: NDCG@10 on held-out queries (true grades) ==
+  most popular match               0.479
+  BM25                             0.943
+  today's ranker                   0.653
+  clicks, naive                    0.803
+  clicks + IPS (estimated)         0.984
+  clicks + IPS (true propensity)   0.988
+  skyline: trained on true grades  0.988
+BM25 on shoppers'-word queries: as typed 0.574  with synonyms 0.942
+
+learned weights (standardised features):
+        bm25   coverage type_match  log_sales     rating
+        1.30       0.30       0.57       1.02      -0.00   clicks, naive
+        0.08       0.28       0.64      -0.03      -0.00   clicks + IPS (estimated)
+        1.15       1.45       3.52       0.04      -0.08   skyline
+
+== serving ==
+p95 per search: 3.6 ms (laptop, one core)
+NDCG@10 after the brand rule (max 3 per brand): 0.984
+
+took 176 s

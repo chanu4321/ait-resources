@@ -1,0 +1,11 @@
+PASS BM25 saturates repeated words  (1.18 vs 0.98)
+PASS BM25 only scores documents with a query word
+PASS 'chappal' searches for slippers
+PASS propensity estimate within 0.03 for positions 2-5  (max error 0.020)
+PASS naive click model is worse than BM25  (0.803 vs 0.943)
+PASS IPS click model beats BM25  (0.984 vs 0.943)
+PASS IPS unlearns the best-seller boost  (sales weight 1.02 -> -0.03)
+PASS unknown words still return 10 results
+PASS at most 3 products per brand when no brand is asked  (worst 3)
+PASS training is reproducible
+ALL PASSED
