@@ -1,0 +1,12 @@
+PASS same prompt twice differs by 4+ points in over a third of runs  (46%)
+PASS clustered error > naive error  (1.33x)
+PASS paired, 5 answers: error under half of unpaired, 1 answer  (0.51 vs 1.42 points)
+PASS gate ships a clear win
+PASS gate is unsure when the interval straddles zero
+PASS gate blocks a clear regression
+PASS fixed order: equal answers 'win' ~62%  (62.4%)
+PASS both orders: wins and losses balance  (32.2% vs 32.6%)
+PASS grader passes a good reply
+PASS grader catches an over-refund
+PASS grader catches a phone number
+ALL PASSED

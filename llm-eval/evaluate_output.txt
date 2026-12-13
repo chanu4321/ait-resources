@@ -1,0 +1,36 @@
+today's prompt, true accuracy: 69.8%
+the better prompt, true gain: +3.1 points
+
+== the naive eval: 100 questions, one answer each, higher wins ==
+example: same prompt, run 1 63%, run 2 67%
+same prompt run twice, scores differ by 4+ points: 49%
+  ... and the second run is 4+ points higher: 24%
+ships a truly better prompt (+3): 69%
+ships an identical prompt: 46%
+ships a truly worse prompt (-3): 23%
+
+== error bars on one 100-question score ==
+score 71%, standard error 4.6 points -> 95% interval 62% to 80%
+10 questions per help article: clustered error is 1.33x the naive one
+
+== how many questions to see a 3-point gain (80% of the time) ==
+  unpaired, 1 answer each            6603 questions
+  paired, 1 answer each              1817 questions
+  paired, 5 answers each              513 questions
+
+== the pipeline: paired, 5 answers each, clustered error bars, gate ==
+eval set: 520 questions (52 articles x 10), 5 answers each
+a truly better prompt (+3)   ship 85.6%  unsure 14.4%  block 0.0%
+an identical prompt          ship 4.1%  unsure 93.2%  block 2.7%
+a truly worse prompt (-3)    ship 0.0%  unsure 13.8%  block 86.2%
+
+== LLM judge with GPT-4's measured position bias (Zheng et al. 2023) ==
+new answer always shown first: new version wins 62.7%
+judge both orders, win only if consistent: wins 32.5%, losses 32.8%, ties 34.8%
+
+== code graders on three sample replies (order #482913, total ₹640) ==
+  PASS Sorry about order #482913! We've refunded ₹640 
+  FAIL Sorry about that! We've refunded ₹640 to your  cites_order
+  FAIL Order #482913: refund of ₹900 done. Call our a refund_ok, no_pii
+
+took 1 s

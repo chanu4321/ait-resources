@@ -4,4 +4,5 @@ Runnable code (with tests) from the videos. Each folder has a README with how to
 
 - [`feed-home/`](feed-home/): Design a Home Feed Recommender
 - [`idempotency/`](idempotency/): Design a Payment API That Never Charges Twice
+- [`llm-eval/`](llm-eval/): Design an LLM Evaluation Pipeline
 - [`search-ranking/`](search-ranking/): Design Search Ranking
